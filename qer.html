@@ -180,7 +180,7 @@
 
   <header class="top">
     <div class="mark"><img src="qer-logo-dark.png" alt="QER - Quantum Exposure Risk" width="66" height="72"></div>
-    <div class="status">Pre-pilot &middot; v3 &middot; Open for one design partner</div>
+    <div class="status">Pre-pilot &middot; v3 published &middot; v4 in preparation &middot; Open for one design partner</div>
   </header>
 
   <div class="eyebrow">QER working white paper &middot; v3 &middot; 30 October 2026</div>
@@ -225,6 +225,22 @@
   </section>
 
   <section>
+    <div class="eyebrow">in preparation &middot; v4</div>
+    <h2>The next version is about evidence</h2>
+    <p>v3 set out the measure. v4 is about what must be shown before a claim about migration is accepted, how far
+      each claim is supported, and what is reported when support is missing. It is a draft and is not yet released.</p>
+    <ul class="points">
+      <li><b>A chain of steps, each with its own source.</b> Post-quantum cryptography being present in code, available on a running service, negotiated by a client and used in real traffic are four different facts. Each is established by the kind of evidence that can speak to it, and nothing is inferred past the first step that is not established.</li>
+      <li><b>Three outcomes for every step.</b> Established, contradicted or not determined. Having no evidence that something holds is never read as evidence that it does not.</li>
+      <li><b>Adverse evidence in three kinds.</b> A fresh contradiction, an older one that persists and an unresolved gap treated conservatively are different statements, and are labelled as such. How current the evidence is gets stated plainly.</li>
+      <li><b>Ranges, not false precision.</b> Where the evidence leaves the answer open, the output reports a range and an explicit hold beside the figure.</li>
+      <li><b>Integrity rules that came from trying to cheat the model.</b> Scanning less, adding unused code, changing a date and rewriting a sealed result were each tried, and the rules that stop them are written down.</li>
+    </ul>
+    <p class="note">In the current implementation the evidence rules report standing, holds and ranges beside the figure.
+      They do not yet change the figure.</p>
+  </section>
+
+  <section>
     <div class="eyebrow">provenance</div>
     <h2>What's borrowed, what's ours</h2>
     <p>External sources supply the cryptographic threat, the post-quantum standards and the migration guidance.
@@ -243,6 +259,8 @@
         <tr><td>Evidence, coverage and expiry adjustments</td><td>QER white paper</td><td class="status-orig">our approach</td></tr>
         <tr><td>Key-establishment and signature split</td><td>QER white paper</td><td class="status-orig">our approach</td></tr>
         <tr><td>Common-driver and concentration treatment</td><td>QER white paper</td><td class="status-orig">our approach</td></tr>
+        <tr><td>Step-by-step evidence chain and standing rules</td><td>QER v4 draft</td><td class="status-orig">our approach</td></tr>
+        <tr><td>Evidence-integrity rules</td><td>QER v4 draft</td><td class="status-orig">our approach</td></tr>
         <tr><td>Severity separation and RARI</td><td>QER white paper</td><td class="status-orig">our approach</td></tr>
       </tbody>
     </table>
@@ -255,10 +273,13 @@
     <h2>What QER can and cannot yet claim</h2>
     <div class="two">
       <div class="glass box"><div class="k">can</div><ul><li>Organise HNDL uncertainty</li><li>Separate timing from severity</li><li>Make evidence and unknown scope visible</li><li>Identify shared dependencies</li><li>Support governed relative comparison</li></ul></div>
-      <div class="glass box dim"><div class="k">cannot yet</div><ul><li>Claim a validated quantum loss cost</li><li>Set technical premium or capital</li><li>Support binding or portfolio limits</li><li>Automate underwriting decisions</li></ul></div>
+      <div class="glass box dim"><div class="k">cannot yet</div><ul><li>Claim a validated quantum loss cost</li><li>Set technical premium or capital</li><li>Support binding or portfolio limits</li><li>Automate underwriting decisions</li><li>Let evidence change the figure (it is reported beside it for now)</li><li>Say anything about randomness or key generation</li></ul></div>
     </div>
-    <p style="margin-top:20px">QER is mathematically specified, and structural validation, including independent testing, is under way. It has not been empirically
-      validated, because there is no body of HNDL claims to validate against yet. That is the gap a design partner closes.</p>
+    <p style="margin-top:20px">QER is mathematically specified, and structural validation, including independent testing, is under way. The independent
+      review of v3 has not yet reported. When it does, the next paper will say what was found, what was fixed and what was not.
+      Structural testing shows the model behaves as specified, not that it is right about the world. No real organisation&rsquo;s
+      data has been through QER, and it has not been empirically validated, because there is no body of HNDL claims to validate
+      against yet. That is the gap a design partner closes.</p>
   </section>
 
   <footer class="qer-foot">
