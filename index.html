@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARIA — Behavioural Intelligence</title>
-<meta name="description" content="ARIA generates a tamper-evident audit record for every governed decision — designed to capture compliance-relevant evidence at the point of decision, rather than reconstructing it afterward.">
+<title>QER — Quantum Exposure Risk | ARIA EngagEd Ltd</title>
+<meta name="description" content="Quantum Exposure Risk (QER) estimates what an organisation would still have exposed if a cryptographically relevant quantum computer arrived. It does this with three clocks: when quantum capability arrives, how far migration to post-quantum cryptography has gone, and how long disclosure of the data would still matter. Its output is RARI, a relative ranking for migration priority. RARI is not a probability, a loss estimate or a premium multiplier.">
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261127">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261127">
-<meta property="og:title" content="ARIA — Behavioural Intelligence">
-<meta property="og:description" content="A tamper-evident audit record for every governed decision.">
+<meta property="og:title" content="Three Clocks to Q-Day: Quantum Exposure Risk, v4">
+<meta property="og:description" content="What would an organisation still have exposed if quantum capability arrived? The v4 working paper, free to download.">
 <meta property="og:image" content="https://ariaengaged.co.uk/og-image.png?v=20261127">
 <meta property="og:url" content="https://ariaengaged.co.uk/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ARIA — Behavioural Intelligence">
-<meta name="twitter:description" content="A tamper-evident audit record for every governed decision.">
+<meta name="twitter:title" content="Three Clocks to Q-Day: Quantum Exposure Risk, v4">
+<meta name="twitter:description" content="What would an organisation still have exposed if quantum capability arrived? The v4 working paper, free to download.">
 <meta name="twitter:image" content="https://ariaengaged.co.uk/og-image.png?v=20261127">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,76 +94,33 @@
   .section-cta a{color:var(--cyan);text-decoration:none;}
   .section-cta a:hover{text-decoration:underline;}
 
-  #signalCanvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block;}
-  .brand-watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(85vw,950px);height:auto;opacity:0.10;z-index:0;pointer-events:none;}
-  .signal-label{position:fixed;left:24px;bottom:16px;z-index:1;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-dim);opacity:0.55;pointer-events:none;}
+  .brand-watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(70vw,620px);height:auto;opacity:0.07;z-index:0;pointer-events:none;}
   .page{position:relative;z-index:1;}
   header.hero{background:radial-gradient(ellipse 900px 500px at 15% 0%, rgba(74,154,165,0.32), transparent 65%);}
+
+  nav .brand img.qer-brand{height:96px;width:auto;filter:drop-shadow(0 0 14px rgba(28,171,169,0.35));}
+  .points{list-style:none;padding:0;margin:0;}
+  .points li{color:var(--ink-dim);padding:14px 0 14px 26px;border-bottom:1px solid var(--line);position:relative;max-width:72ch;}
+  .points li::before{content:"";position:absolute;left:0;top:22px;width:10px;height:10px;border-radius:50%;background:#1CABA9;box-shadow:0 0 8px #1CABA9;}
+  .points b{color:var(--ink);font-weight:600;}
+  .lead{max-width:70ch;color:var(--ink-dim);font-size:1rem;margin:0 0 18px;}
+  .note{font-size:0.88rem;color:var(--ink-dim);margin-top:14px;max-width:70ch;}
+  .dl-meta{grid-column:1 / -1;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--ink-dim);margin:0;}
+  .dl-meta a{color:#5FD3D1;}
+  .qer-dl{grid-column:1 / -1;display:flex;gap:12px;flex-wrap:wrap;}
+  .qer-dl .btn-primary{background:linear-gradient(90deg,#1CABA9,#5FD3D1);}
+  #aria{padding-bottom:24px;}
+  .aria-scroll{display:flex;align-items:flex-start;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
+  .aria-slide{flex:0 0 min(88vw,760px);scroll-snap-align:start;scroll-margin-top:200px;background:rgba(20,30,45,0.35);border:1px solid rgba(113,188,200,0.14);border-radius:14px;padding:28px 24px;}
+  .aria-slide .wrap{max-width:none;padding:0;}
+  .aria-slide h2{font-size:1.3rem;}
+  .aria-slide .scenario{background:transparent;border:none;box-shadow:none;padding:0;margin-bottom:22px;}
+  .scroll-hint{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 12px;}
+  .aria-scroll::-webkit-scrollbar{height:8px;}
+  .aria-scroll::-webkit-scrollbar-thumb{background:rgba(113,188,200,0.35);border-radius:8px;}
+  @media (max-width:640px){nav .brand img.qer-brand{height:72px;} .aria-slide{padding:20px 16px;}}
 </style>
-</head>
-<body>
-
-<canvas id="signalCanvas"></canvas>
-<img class="brand-watermark" src="/aria-watermark.png" alt="">
-<div class="signal-label">Behavioural signal &middot; illustrative</div>
-
-<div class="page">
-<nav>
-  <div class="wrap">
-    <div class="brand"><img src="/aria-logo-2.png?v=20261127" alt="ARIA"></div>
-    <ul>
-      <li><a href="#substrate">What ARIA is</a></li>
-      <li><a href="#what">What it does</a></li>
-      <li><a href="#proof">Live demo</a></li>
-      <li><a href="#scenarios">How it responds</a></li>
-      <li><a href="powered-by.html">Powered by ARIA</a></li>
-      <li><a href="qer.html">QER</a></li>
-      <li><a href="privacy.html">Privacy</a></li>
-      <li><a href="register-vertical.html">Register a Vertical</a></li>
-    </ul>
-  </div>
-</nav>
-
-<a class="qer-bar" href="#qer-whitepaper-gate">
-  <style>
-    .qer-bar{display:block;text-decoration:none;background:linear-gradient(90deg,rgba(28,171,169,0.16),rgba(5,8,26,0.6) 70%);border-bottom:1px solid rgba(28,171,169,0.30);}
-    .qer-bar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;}
-    .qer-bar img{height:28px;width:auto;flex:0 0 auto;}
-    .qer-bar .tag{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:#05081a;background:#5FD3D1;border-radius:4px;padding:2px 7px;flex:0 0 auto;}
-    .qer-bar .txt{color:var(--ink);font-size:0.9rem;}
-    .qer-bar .txt b{color:#5FD3D1;font-weight:600;}
-    .qer-bar:hover .txt b{text-decoration:underline;}
-    @media (max-width:560px){.qer-bar .txt{font-size:0.82rem;}}
-  </style>
-  <div class="wrap"><img src="qer-logo-dark.png" alt="" width="26" height="28"><span class="tag">New</span><span class="txt">QER v3: Three Clocks to Q-Day. <b>Request the white paper &rarr;</b></span></div>
-</a>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Pre-customer &middot; Internally tested</div>
-    <h1 class="headline">A tamper-evident audit record for every <span class="accent">governed decision</span></h1>
-    <p class="sub">ARIA is designed to capture compliance-relevant evidence at the point of decision — what happened, when, under which rules, and that nothing was changed afterward — rather than reconstructing it after the fact.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="mailto:daniel.stokes@ariaengaged.co.uk">Get in touch</a>
-      <a class="btn btn-ghost" href="#qer-whitepaper-gate">QER white paper</a>
-      <a class="btn btn-ghost" href="register-vertical.html">Register a vertical</a>
-      <a class="btn btn-ghost" href="#proof">See the hash demo</a>
-    </div>
-
-    <div class="proof-card" id="proof">
-      <div class="proof-label">Live SHA-256 demonstration</div>
-      <div class="proof-row">
-        <input id="hashInput" type="text" placeholder="Type anything…" value="example governed decision">
-        <button onclick="doHash()">Hash it</button>
-      </div>
-      <div class="hash-out" id="hashOut">— output appears here —</div>
-      <p style="margin-top:10px;font-size:0.82rem;color:var(--ink-dim)">This runs entirely in your browser using the Web Crypto API — nothing is sent anywhere. It illustrates the same one-way, tamper-evident hashing principle ARIA applies to decision records, not ARIA itself.</p>
-    </div>
-  </div>
-</header>
-
-<section id="qer-whitepaper-gate" class="qer-section">
-  <style>
+<style>
     .qer-section { padding: 8px 0 56px; scroll-margin-top: 24px; }
     .qer-glass {
       position: relative; overflow: hidden;
@@ -218,34 +175,100 @@
       .qer-form button { flex: 1 1 100%; }
     }
   </style>
+</head>
+<body>
+
+<img class="brand-watermark" src="/qer-watermark.png" alt="">
+
+<div class="page">
+<nav>
   <div class="wrap">
+    <div class="brand"><a href="index.html"><img class="qer-brand" src="qer-logo-dark.png" alt="QER - Quantum Exposure Risk" width="88" height="96"></a></div>
+    <ul>
+      <li><a href="qer.html">How QER works</a></li>
+      <li><a href="#download">White paper</a></li>
+      <li><a href="#aria">ARIA</a></li>
+      <li><a href="powered-by.html">Powered by ARIA</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="register-vertical.html">Register a Vertical</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Pre-pilot &middot; v4 working paper &middot; December 2026</div>
+    <h1 class="headline" style="max-width:21ch">Three clocks to Q&#8209;Day. <span class="accent">What would still be exposed if quantum capability arrived?</span></h1>
+    <p class="sub">Quantum Exposure Risk (QER) estimates what an organisation would still have exposed if a cryptographically relevant quantum computer arrived. It does this with three clocks: when quantum capability arrives, how far migration to post-quantum cryptography has gone, and how long disclosure of the data would still matter. Its output is RARI, a relative ranking for migration priority. RARI is not a probability, a loss estimate or a premium multiplier.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://zenodo.org/records/24979817/files/QER_v4_Three_Clocks_to_Q-Day.pdf?download=1">Download the v4 white paper (PDF)</a>
+      <a class="btn btn-ghost" href="qer.html">How QER works</a>
+      <a class="btn btn-ghost" href="mailto:daniel.stokes@ariaengaged.co.uk?subject=QER%20pilot">Propose a pilot</a>
+    </div>
+  </div>
+</header>
+
+<section id="evidence">
+  <div class="wrap">
+    <h2>Version 4 is about evidence</h2>
+    <p class="lead">Version 3 set out the measure. Version 4 is about evidence: what must be shown before a claim about migration is accepted, how far each claim is supported, and what is reported when support is missing. In this version the evidence rules report standing, holds and ranges beside the figure. In the candidate build they do not change the figure.</p>
+    <ul class="points">
+        <li><b>A chain of transitions, each with one source that can establish it.</b> Post-quantum cryptography being present in code, being available on a running service, being negotiated by a client, refusing a client that offers only classical key establishment, and being used in real traffic are five different facts; with the comparison between two scans, the chain has six transitions. A code scan can establish the first and nothing after it.</li>
+        <li><b>Three outcomes for every transition.</b> Established, contradicted or not determined. No evidence that something holds is never read as evidence that it does not, and nothing is inferred beyond the first step that is not established.</li>
+        <li><b>Adverse evidence in three kinds, and currentness stated plainly.</b> A fresh contradiction, an old one that persists, and an unresolved gap treated conservatively are different statements and are labelled as such.</li>
+        <li><b>Rules for evidence integrity that came from trying to cheat the model.</b> Scanning less, adding unused code, changing a date and rewriting a sealed result were all tried. The rules that stop them are in the paper.</li>
+        <li><b>A second figure beside the main one.</b> Migration cannot protect data that was already recorded. v4 reports that harvested stock separately.</li>
+        <li><b>A range instead of a single number where the evidence is undetermined.</b></li>
+    </ul>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <h2>What QER does not claim</h2>
+    <div class="grid3">
+      <div class="card"><h3>Working paper</h3><p>This is a working paper. It is not a release specification.</p></div>
+      <div class="card"><h3>Pre-pilot and uncalibrated</h3><p>The parameters of the three clocks are not fitted to observed outcomes. Any values shown are illustrative.</p></div>
+      <div class="card"><h3>No real data</h3><p>No real organisation&rsquo;s data has been through it.</p></div>
+      <div class="card"><h3>Structural testing is not validation</h3><p>Structural testing shows the model behaves as specified; it does not show the model is right about the world.</p></div>
+    </div>
+    <p class="note">RARI is a ranking, not a price. It is not a probability of loss, a premium or a capital figure, and must not be used as one.</p>
+  </div>
+</section>
+
+<section id="download" class="qer-section">
+  <div class="wrap" id="qer-whitepaper-gate">
     <div class="qer-glass">
       <div class="qer-plate"><img src="qer-logo-dark.png" alt="QER - Quantum Exposure Risk" width="110" height="120"></div>
       <div>
-        <div class="qer-status">v3 white paper &middot; 30 October 2026 &middot; v4 in preparation</div>
-        <h2>Three Clocks to Q-Day: what would still be exposed if quantum capability arrived?</h2>
-        <p>QER measures harvest-now, decrypt-later exposure as the overlap of three clocks: when quantum capability arrives, when migration completes and when the data stops mattering. A pre-pilot framework for cyber insurers, open for one design partner. The next version, in preparation, is about what evidence is needed before a migration claim is accepted. <a href="qer.html">About QER &rarr;</a></p>
+        <div class="qer-status">v4 working paper &middot; December 2026 &middot; CC BY 4.0</div>
+        <h2>Three Clocks to Q-Day: Quantum Exposure Risk, v4</h2>
+        <p>Free to download, no sign-up. The paper is held on Zenodo, a public research archive, which publishes view and download counts. This site does not track the download.</p>
       </div>
-      <form class="qer-form" action="https://formspree.io/f/xoejznpk" method="POST">
-        <input type="hidden" name="_subject" value="QER v3 white paper request (homepage)">
-        <input type="hidden" name="source" value="homepage">
-        <input type="text" name="name" placeholder="Name" required aria-label="Name">
-        <input type="email" name="email" placeholder="Work email" required aria-label="Work email">
-        <input type="text" name="company" placeholder="Company (optional)" aria-label="Company">
-        <button type="submit">Request the white paper</button>
-      </form>
+      <div class="qer-dl">
+        <a class="btn btn-primary" href="https://zenodo.org/records/24979817/files/QER_v4_Three_Clocks_to_Q-Day.pdf?download=1">Download the v4 white paper (PDF)</a>
+        <a class="btn btn-ghost" href="https://doi.org/10.5281/zenodo.24979816">View the record</a>
+      </div>
+      <p class="dl-meta">DOI <a href="https://doi.org/10.5281/zenodo.24979816">10.5281/zenodo.24979816</a> &middot; always resolves to the latest version</p>
     </div>
   </div>
 </section>
 
-<section id="substrate">
+<section id="aria">
+  <div class="wrap">
+    <h2>ARIA</h2>
+    <p class="lead">QER is owned by ARIA EngagEd Ltd but not built on the ARIA substrate. The ARIA content that used to be on this homepage is kept here.</p>
+    <p class="scroll-hint">Scroll sideways &rarr;</p>
+    <div class="aria-scroll" tabindex="0" aria-label="ARIA">
+
+<article class="aria-slide" id="substrate">
   <div class="wrap">
     <h2>What ARIA is</h2>
     <p style="max-width:70ch;color:var(--ink-dim);font-size:1rem;">ARIA is a deterministic behavioural intelligence substrate — it observes operational and behavioural signals, evaluates them against transparent, versioned rules, and produces a governed decision together with a verifiable record of how that decision was reached. The same inputs always produce the same outputs, and the reasoning behind every decision is inspectable after the fact.</p>
   </div>
-</section>
+</article>
 
-<section id="what">
+<article class="aria-slide" id="what">
   <div class="wrap">
     <h2>What it does</h2>
     <div class="grid3">
@@ -271,9 +294,24 @@
       </div>
     </div>
   </div>
-</section>
+</article>
 
-<section id="verticals">
+<article class="aria-slide">
+  <div class="wrap">
+    <h2>Live demo</h2>
+    <div class="proof-card" id="proof">
+      <div class="proof-label">Live SHA-256 demonstration</div>
+      <div class="proof-row">
+        <input id="hashInput" type="text" placeholder="Type anything…" value="example governed decision">
+        <button onclick="doHash()">Hash it</button>
+      </div>
+      <div class="hash-out" id="hashOut">— output appears here —</div>
+      <p style="margin-top:10px;font-size:0.82rem;color:var(--ink-dim)">This runs entirely in your browser using the Web Crypto API — nothing is sent anywhere. It illustrates the same one-way, tamper-evident hashing principle ARIA applies to decision records, not ARIA itself.</p>
+    </div>
+  </div>
+</article>
+
+<article class="aria-slide" id="verticals">
   <div class="wrap">
     <h2>Domains with shipped taxonomy</h2>
     <p style="max-width:70ch;color:var(--ink-dim);font-size:1rem;">ARIA ships with working signal definitions, regulatory mappings, and escalation tiers for these sectors, tested and wired into production signoff.</p>
@@ -293,9 +331,9 @@
     </div>
     <p class="section-cta">Not your sector? <a href="register-vertical.html">Register your vertical</a> and we'll scope a taxonomy with you. &nbsp;<a href="powered-by.html">Full capability detail →</a></p>
   </div>
-</section>
+</article>
 
-<section id="scenarios">
+<article class="aria-slide" id="scenarios">
   <div class="wrap">
     <h2>How it responds</h2>
 
@@ -309,12 +347,17 @@
       <img src="/scenario-tamper-clean.jpg" alt="A governed decision's record is altered after the fact; ARIA compares it against its original fingerprint; the mismatch is surfaced immediately; the alteration is provably detectable." style="width:100%;height:auto;border-radius:10px;display:block;">
     </div>
   </div>
+</article>
+
+    </div>
+  </div>
 </section>
 
 <footer>
   <div class="wrap" style="text-align:center;">
     ARIA EngagEd Ltd &middot; <a href="mailto:daniel.stokes@ariaengaged.co.uk">daniel.stokes@ariaengaged.co.uk</a>
     <div class="foot-links">
+      <a href="qer.html">QER</a>
       <a href="powered-by.html">Powered by ARIA</a>
       <a href="register-vertical.html">Register a vertical</a>
       <a href="privacy.html">Privacy</a>
@@ -333,159 +376,6 @@ async function doHash(){
   document.getElementById('hashOut').textContent = hex;
 }
 </script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-(function(){
-  const canvas = document.getElementById('signalCanvas');
-  if (!canvas || typeof THREE === 'undefined') { if(canvas) canvas.style.display='none'; return; }
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const scene = new THREE.Scene();
-  let W = window.innerWidth, H = window.innerHeight;
-  const camera = new THREE.PerspectiveCamera(42, W/H, 0.1, 100);
-
-  function frameCamera(){
-    W = window.innerWidth; H = window.innerHeight;
-    const aspect = W / H;
-    const footprint = Math.max(SPAN, ROW_DEPTH + 6);
-    const spanScale = footprint / 14;
-    const zoomOut = (aspect < 1 ? (1 / aspect) * 1.15 : 1) * spanScale;
-    camera.position.set(9 * zoomOut, 6.5 * zoomOut, 13 * zoomOut);
-    camera.lookAt(0, 0, 0);
-    camera.aspect = aspect;
-    camera.updateProjectionMatrix();
-    renderer.setSize(W, H);
-  }
-
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-  const cTeal = new THREE.Color(0x4a9aa5), cCyan = new THREE.Color(0x71bcc8), cGreen = new THREE.Color(0x67956e);
-  const cNavyGhost = new THREE.Color(0x1b3a3e);
-
-  const ROWS = 9;
-  const COLS = 22;
-  const SPAN = 20;
-  const ROW_DEPTH = 10;
-
-  function vortexPoint(t, rowOffsetZ){
-    const turns = 2.1;
-    const theta = t * turns * Math.PI * 2;
-    const decay = 2.6;
-    const r = 5.2 * Math.exp(-decay * t);
-    return new THREE.Vector3(Math.cos(theta) * r, (t - 0.5) * 1.2, Math.sin(theta) * r * 0.4 + rowOffsetZ);
-  }
-  function wavePoint(t, rowOffsetZ){
-    const x = t * SPAN - SPAN/2;
-    const y = Math.sin(t * Math.PI * 4.2) * 1.7 * (0.35 + 0.65*Math.sin(t*Math.PI));
-    const z = Math.cos(t * Math.PI * 2.4) * 0.6 + rowOffsetZ;
-    return new THREE.Vector3(x, y, z);
-  }
-  function colorFor(t){
-    return t < 0.5 ? cTeal.clone().lerp(cCyan, t/0.5) : cCyan.clone().lerp(cGreen, (t-0.5)/0.5);
-  }
-  function easeInOutCubic(x){ return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2; }
-
-  const geo = new THREE.SphereGeometry(0.11, 10, 10);
-  const primary = [];
-  const vortexPts = [], wavePts = [];
-
-  for (let r = 0; r < ROWS; r++){
-    const rowT = ROWS === 1 ? 0.5 : r / (ROWS - 1);
-    const rowOffsetZ = (rowT - 0.5) * ROW_DEPTH;
-    const rowFade = 0.55 + 0.45 * Math.sin(rowT * Math.PI);
-    for (let c = 0; c < COLS; c++) {
-      const t = c / (COLS - 1);
-      const vp = vortexPoint(t, rowOffsetZ);
-      const wp = wavePoint(t, rowOffsetZ);
-      vortexPts.push(vp);
-      wavePts.push(wp);
-      const mat = new THREE.MeshBasicMaterial({ color: colorFor(t), transparent:true, opacity: 0.30 * rowFade });
-      const sphere = new THREE.Mesh(geo, mat);
-      sphere.position.copy(vp);
-      sphere.scale.setScalar((0.4 + 0.4*Math.sin(t*Math.PI)) * rowFade);
-      scene.add(sphere);
-      primary.push(sphere);
-    }
-  }
-  const TOTAL = primary.length;
-
-  const ghostLayers = [];
-  if (!reduceMotion){
-    [0.16].forEach((lag) => {
-      const meshes = [];
-      for (let i = 0; i < TOTAL; i++){
-        const mat = new THREE.MeshBasicMaterial({ color: cNavyGhost, transparent:true, opacity: 0.05 });
-        const s = new THREE.Mesh(geo, mat);
-        s.position.copy(vortexPts[i]);
-        s.scale.copy(primary[i].scale).multiplyScalar(0.85);
-        scene.add(s);
-        meshes.push(s);
-      }
-      ghostLayers.push({ lag, meshes });
-    });
-  }
-
-  const grid = new THREE.GridHelper(16, 16, 0x4a9aa5, 0x1b3a3e);
-  grid.position.y = -3;
-  grid.material.transparent = true;
-  grid.material.opacity = 0.04;
-  scene.add(grid);
-
-  function axisLine(dir, color){
-    const mat = new THREE.LineBasicMaterial({ color, transparent:true, opacity:0.07 });
-    const points = [dir.clone().multiplyScalar(-8), dir.clone().multiplyScalar(8)];
-    const g = new THREE.BufferGeometry().setFromPoints(points);
-    return new THREE.Line(g, mat);
-  }
-  scene.add(axisLine(new THREE.Vector3(1,0,0), 0x71bcc8));
-  scene.add(axisLine(new THREE.Vector3(0,1,0), 0x67956e));
-  scene.add(axisLine(new THREE.Vector3(0,0,1), 0x4a9aa5));
-
-  frameCamera();
-  window.addEventListener('resize', frameCamera);
-
-  let visible = true;
-  document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
-
-  const DURATION = 4200;
-  const start = performance.now();
-  let settledRotation = 0;
-
-  function setLayer(meshes, p){
-    const eased = easeInOutCubic(p);
-    for (let i = 0; i < TOTAL; i++){
-      meshes[i].position.lerpVectors(vortexPts[i], wavePts[i], eased);
-    }
-  }
-
-  function animate(now){
-    requestAnimationFrame(animate);
-    if (!visible) return;
-
-    if (reduceMotion){
-      setLayer(primary, 1);
-      renderer.render(scene, camera);
-      return;
-    }
-
-    const elapsed = now - start;
-    const p = Math.min(1, elapsed / DURATION);
-    setLayer(primary, p);
-    ghostLayers.forEach(({lag, meshes}) => setLayer(meshes, Math.max(0, p - lag)));
-
-    if (p >= 1){
-      settledRotation += 0.0018;
-      scene.rotation.y = settledRotation;
-    }
-    renderer.render(scene, camera);
-  }
-  requestAnimationFrame(animate);
-})();
-</script>
-
 
 </body>
 </html>

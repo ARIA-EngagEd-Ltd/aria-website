@@ -43,7 +43,7 @@
   nav a{text-decoration:none;color:var(--ink-soft);font-size:0.88rem;font-weight:500;white-space:nowrap;}
   nav a:hover{color:var(--cyan);}
   nav a.active{color:var(--cyan);}
-  .brand-watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(85vw,950px);height:auto;opacity:0.10;z-index:0;pointer-events:none;}
+  .brand-watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(70vw,620px);height:auto;opacity:0.07;z-index:0;pointer-events:none;}
   .page{position:relative;z-index:1;}
   .hero-glow{background:radial-gradient(ellipse 900px 500px at 15% 0%, rgba(28,171,169,0.22), transparent 65%);}
 
@@ -156,19 +156,17 @@
 </head>
 <body>
 
-<img class="brand-watermark" src="/aria-watermark.png" alt="">
+<img class="brand-watermark" src="/qer-watermark.png" alt="">
 
 <div class="page">
 <nav>
   <div class="nav-wrap">
-    <div class="brand"><a href="index.html"><img src="/aria-logo-2.png?v=20261127" alt="ARIA"></a></div>
+    <div class="brand"><a href="index.html"><img src="qer-logo-dark.png" alt="QER - Quantum Exposure Risk" width="88" height="96" style="height:96px;width:auto"></a></div>
     <ul>
-      <li><a href="index.html#substrate">What ARIA is</a></li>
-      <li><a href="index.html#what">What it does</a></li>
-      <li><a href="index.html#proof">Live demo</a></li>
-      <li><a href="index.html#scenarios">How it responds</a></li>
+      <li><a href="qer.html" class="active">How QER works</a></li>
+      <li><a href="index.html#download">White paper</a></li>
+      <li><a href="index.html#aria">ARIA</a></li>
       <li><a href="powered-by.html">Powered by ARIA</a></li>
-      <li><a href="qer.html" class="active">QER</a></li>
       <li><a href="privacy.html">Privacy</a></li>
       <li><a href="register-vertical.html">Register a Vertical</a></li>
     </ul>
@@ -180,23 +178,16 @@
 
   <header class="top">
     <div class="mark"><img src="qer-logo-dark.png" alt="QER - Quantum Exposure Risk" width="66" height="72"></div>
-    <div class="status">Pre-pilot &middot; v3 published &middot; v4 in preparation &middot; Open for one design partner</div>
+    <div class="status">Pre-pilot &middot; v4 working paper &middot; Open for one design partner</div>
   </header>
 
-  <div class="eyebrow">QER working white paper &middot; v3 &middot; 30 October 2026</div>
-  <h1>Three clocks to Q-Day. <span class="accent">What would still be exposed if it arrived?</span></h1>
+  <div class="eyebrow">QER working paper &middot; v4 &middot; December 2026</div>
+  <h1>Three clocks to Q&#8209;Day. <span class="accent">What would still be exposed if it arrived?</span></h1>
   <p class="sub">Data encrypted today can be harvested now and decrypted later. QER measures that exposure as the
     overlap of three clocks: when quantum capability arrives, when migration completes and when the data stops
     mattering. It is a pre-pilot framework for cyber insurers to evaluate, not a price.</p>
   <div class="cta-row">
-    <form class="lead-form" action="https://formspree.io/f/xoejznpk" method="POST">
-      <input type="hidden" name="_subject" value="QER v3 white paper request">
-      <input type="hidden" name="source" value="qer-page">
-      <input type="text" name="name" placeholder="Name" required aria-label="Name">
-      <input type="email" name="email" placeholder="Work email" required aria-label="Work email">
-      <input type="text" name="company" placeholder="Company (optional)" aria-label="Company">
-      <button class="btn primary" type="submit">Request the white paper</button>
-    </form>
+    <a class="btn primary" href="https://zenodo.org/records/24979817/files/QER_v4_Three_Clocks_to_Q-Day.pdf?download=1">Download the v4 white paper (PDF)</a>
     <a class="btn ghost" href="mailto:daniel.stokes@ariaengaged.co.uk?subject=QER%20pilot">Propose a pilot</a>
   </div>
 
@@ -225,19 +216,19 @@
   </section>
 
   <section>
-    <div class="eyebrow">in preparation &middot; v4</div>
-    <h2>The next version is about evidence</h2>
+    <div class="eyebrow">published &middot; v4</div>
+    <h2>Version 4 is about evidence</h2>
     <p>v3 set out the measure. v4 is about what must be shown before a claim about migration is accepted, how far
-      each claim is supported, and what is reported when support is missing. It is a draft and is not yet released.</p>
+      each claim is supported, and what is reported when support is missing. It was published in December 2026 as a working paper.</p>
     <ul class="points">
-      <li><b>A chain of steps, each with its own source.</b> Post-quantum cryptography being present in code, available on a running service, negotiated by a client and used in real traffic are four different facts. Each is established by the kind of evidence that can speak to it, and nothing is inferred past the first step that is not established.</li>
+      <li><b>A chain of steps, each with its own source.</b> Post-quantum cryptography being present in code, available on a running service, negotiated by a client, refusing a client that offers only classical key establishment, and used in real traffic are five different facts. Each is established by the kind of evidence that can speak to it, and nothing is inferred past the first step that is not established.</li>
       <li><b>Three outcomes for every step.</b> Established, contradicted or not determined. Having no evidence that something holds is never read as evidence that it does not.</li>
       <li><b>Adverse evidence in three kinds.</b> A fresh contradiction, an older one that persists and an unresolved gap treated conservatively are different statements, and are labelled as such. How current the evidence is gets stated plainly.</li>
       <li><b>Ranges, not false precision.</b> Where the evidence leaves the answer open, the output reports a range and an explicit hold beside the figure.</li>
       <li><b>Integrity rules that came from trying to cheat the model.</b> Scanning less, adding unused code, changing a date and rewriting a sealed result were each tried, and the rules that stop them are written down.</li>
     </ul>
-    <p class="note">In the current implementation the evidence rules report standing, holds and ranges beside the figure.
-      They do not yet change the figure.</p>
+    <p class="note">In the candidate build the paper describes, the evidence rules report standing, holds and ranges beside the figure.
+      They do not change the figure.</p>
   </section>
 
   <section>
@@ -259,8 +250,8 @@
         <tr><td>Evidence, coverage and expiry adjustments</td><td>QER white paper</td><td class="status-orig">our approach</td></tr>
         <tr><td>Key-establishment and signature split</td><td>QER white paper</td><td class="status-orig">our approach</td></tr>
         <tr><td>Common-driver and concentration treatment</td><td>QER white paper</td><td class="status-orig">our approach</td></tr>
-        <tr><td>Step-by-step evidence chain and standing rules</td><td>QER v4 draft</td><td class="status-orig">our approach</td></tr>
-        <tr><td>Evidence-integrity rules</td><td>QER v4 draft</td><td class="status-orig">our approach</td></tr>
+        <tr><td>Step-by-step evidence chain and standing rules</td><td>QER v4 paper</td><td class="status-orig">our approach</td></tr>
+        <tr><td>Evidence-integrity rules</td><td>QER v4 paper</td><td class="status-orig">our approach</td></tr>
         <tr><td>Severity separation and RARI</td><td>QER white paper</td><td class="status-orig">our approach</td></tr>
       </tbody>
     </table>
@@ -275,11 +266,21 @@
       <div class="glass box"><div class="k">can</div><ul><li>Organise HNDL uncertainty</li><li>Separate timing from severity</li><li>Make evidence and unknown scope visible</li><li>Identify shared dependencies</li><li>Support governed relative comparison</li></ul></div>
       <div class="glass box dim"><div class="k">cannot yet</div><ul><li>Claim a validated quantum loss cost</li><li>Set technical premium or capital</li><li>Support binding or portfolio limits</li><li>Automate underwriting decisions</li><li>Let evidence change the figure (it is reported beside it for now)</li><li>Say anything about randomness or key generation</li></ul></div>
     </div>
-    <p style="margin-top:20px">QER is mathematically specified, and structural validation, including independent testing, is under way. The independent
-      review of v3 has not yet reported. When it does, the next paper will say what was found, what was fixed and what was not.
+    <p style="margin-top:20px">QER is mathematically specified. An independent reviewer tested QER in two phases: the first against the v3 verification baseline, the second against the v4 candidate. The first phase found one major failure and one moderate portability problem. Both corrections held and no candidate logic failure was found. The reviewer&rsquo;s conclusion is bounded to the supplied package, the identified commit and tree, the recorded environments, fixtures and tests that were run. Technical verification of QER does not confer validity for insurance use.
       Structural testing shows the model behaves as specified, not that it is right about the world. No real organisation&rsquo;s
       data has been through QER, and it has not been empirically validated, because there is no body of HNDL claims to validate
       against yet. That is the gap a design partner closes.</p>
+  </section>
+
+  <section id="download">
+    <div class="eyebrow">white paper</div>
+    <h2>Read the v4 paper</h2>
+    <p>Free to download, no sign-up. Held on Zenodo, which publishes view and download counts; this site does not track the download.</p>
+    <div class="cta-row" style="margin-bottom:12px">
+      <a class="btn primary" href="https://zenodo.org/records/24979817/files/QER_v4_Three_Clocks_to_Q-Day.pdf?download=1">Download the v4 white paper (PDF)</a>
+      <a class="btn ghost" href="https://doi.org/10.5281/zenodo.24979816">View the record</a>
+    </div>
+    <p class="note">DOI <a class="src" href="https://doi.org/10.5281/zenodo.24979816" target="_blank" rel="noopener">10.5281/zenodo.24979816</a>, always the latest version.</p>
   </section>
 
   <footer class="qer-foot">
