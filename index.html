@@ -98,6 +98,9 @@
   .page{position:relative;z-index:1;}
   header.hero{background:radial-gradient(ellipse 900px 500px at 15% 0%, rgba(74,154,165,0.32), transparent 65%);}
 
+  .hero-qer{display:block;height:120px;width:auto;margin:0 0 22px;filter:drop-shadow(0 0 14px rgba(28,171,169,0.35));}
+  @media (max-width:640px){.hero-qer{height:92px;}}
+  @media (max-width:768px){nav .brand img{height:80px;}}
   .points{list-style:none;padding:0;margin:0;}
   .points li{color:var(--ink-dim);padding:14px 0 14px 26px;border-bottom:1px solid var(--line);position:relative;max-width:72ch;}
   .points li::before{content:"";position:absolute;left:0;top:22px;width:10px;height:10px;border-radius:50%;background:#1CABA9;box-shadow:0 0 8px #1CABA9;}
@@ -196,6 +199,7 @@
 
 <header class="hero">
   <div class="wrap">
+    <img class="hero-qer" src="qer-logo-dark.png" alt="QER - Quantum Exposure Risk" width="110" height="120">
     <div class="eyebrow">Pre-pilot &middot; v4 working paper &middot; December 2026</div>
     <h1 class="headline" style="max-width:21ch">Three clocks to Q&#8209;Day. <span class="accent">What would still be exposed if quantum capability arrived?</span></h1>
     <p class="sub">Quantum Exposure Risk (QER) estimates what an organisation would still have exposed if a cryptographically relevant quantum computer arrived. It does this with three clocks: when quantum capability arrives, how far migration to post-quantum cryptography has gone, and how long disclosure of the data would still matter. Its output is RARI, a relative ranking for migration priority. RARI is not a probability, a loss estimate or a premium multiplier.</p>
