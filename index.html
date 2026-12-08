@@ -111,17 +111,7 @@
   .dl-meta a{color:#5FD3D1;}
   .qer-dl{grid-column:1 / -1;display:flex;gap:12px;flex-wrap:wrap;}
   .qer-dl .btn-primary{background:linear-gradient(90deg,#1CABA9,#5FD3D1);}
-  #aria{padding-bottom:24px;}
-  .aria-scroll{display:flex;align-items:flex-start;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
-  .aria-slide{flex:0 0 min(88vw,760px);scroll-snap-align:start;scroll-margin-top:200px;background:rgba(20,30,45,0.35);border:1px solid rgba(113,188,200,0.14);border-radius:14px;padding:28px 24px;}
-  .aria-slide .wrap{max-width:none;padding:0;}
-  .aria-slide h2{font-size:1.3rem;}
-  .aria-slide .scenario{background:transparent;border:none;box-shadow:none;padding:0;margin-bottom:22px;}
-  .scroll-hint{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 12px;}
-  .aria-scroll::-webkit-scrollbar{height:8px;}
-  .aria-scroll::-webkit-scrollbar-thumb{background:rgba(113,188,200,0.35);border-radius:8px;}
-  @media (max-width:640px){.aria-slide{padding:20px 16px;}}
-</style>
+  </style>
 <style>
     .qer-section { padding: 8px 0 56px; scroll-margin-top: 24px; }
     .qer-glass {
@@ -177,29 +167,88 @@
       .qer-form button { flex: 1 1 100%; }
     }
   </style>
+<style>
+  html,body{height:100%;}
+  body{overflow:hidden;}
+  .bar{position:fixed;top:0;left:0;right:0;height:56px;z-index:60;display:flex;align-items:center;gap:18px;padding:0 20px;
+    background:rgba(5,8,26,0.88);border-bottom:1px solid rgba(113,188,200,0.15);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+  .tabs{display:flex;gap:6px;padding:4px;border:1px solid rgba(113,188,200,0.22);border-radius:100px;background:rgba(255,255,255,0.03);}
+  .tab{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.92rem;letter-spacing:0.02em;color:var(--ink-dim);background:none;border:none;
+    padding:7px 20px;border-radius:100px;cursor:pointer;}
+  .tab[aria-selected="true"]{color:#03151a;background:linear-gradient(90deg,#1CABA9,#5FD3D1);box-shadow:0 0 18px rgba(28,171,169,0.35);}
+  .tab.aria[aria-selected="true"]{background:linear-gradient(90deg,var(--teal),var(--green));}
+  .bar .links{margin-left:auto;display:flex;gap:20px;}
+  .bar .links a{text-decoration:none;color:var(--ink-dim);font-size:0.86rem;font-weight:500;white-space:nowrap;}
+  .bar .links a:hover{color:var(--cyan);}
+  .bar .hint{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-dim);opacity:0.7;}
+  .strip{position:fixed;top:56px;left:0;right:0;bottom:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+    scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
+  .strip::-webkit-scrollbar{display:none;}
+  .panel{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;}
+  .panel-scroll{position:relative;z-index:1;height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;}
+  .panel .brand-watermark{position:absolute;}
+  #qer .brand-watermark{width:min(70vw,620px);opacity:0.07;}
+  #aria .brand-watermark{width:min(85vw,950px);opacity:0.10;}
+  .signal-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;}
+  .panel .signal-label{position:absolute;left:24px;bottom:16px;z-index:2;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;
+    text-transform:uppercase;color:var(--ink-dim);opacity:0.55;pointer-events:none;}
+  .panel nav{position:static;}
+  .panel nav .brand img{height:150px;}
+  .qer-mast .brand img{height:150px;width:auto;filter:drop-shadow(0 0 18px rgba(28,171,169,0.4));}
+  .edge{position:absolute;top:50%;transform:translateY(-50%);z-index:3;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.82rem;
+    color:var(--ink);background:rgba(5,8,26,0.75);border:1px solid rgba(113,188,200,0.3);padding:12px 10px;cursor:pointer;
+    writing-mode:vertical-rl;letter-spacing:0.08em;}
+  .edge.next{right:0;border-radius:10px 0 0 10px;border-right:none;}
+  .edge.prev{left:0;border-radius:0 10px 10px 0;border-left:none;transform:translateY(-50%) rotate(180deg);}
+  .edge:hover{border-color:rgba(113,188,200,0.6);color:var(--cyan);}
+  @media (max-width:768px){
+    .panel nav .brand img,.qer-mast .brand img{height:80px;}
+    .bar{gap:10px;padding:0 12px;}
+    .bar .links{display:none;}
+    .tab{padding:7px 16px;}
+    .edge{padding:10px 7px;font-size:0.72rem;}
+    .panel .signal-label{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){.strip{scroll-behavior:auto;}}
+</style>
 </head>
 <body>
 
-<img class="brand-watermark" src="/qer-watermark.png" alt="">
+<div class="bar">
+  <div class="tabs" role="tablist" aria-label="QER and ARIA">
+    <button class="tab qer" role="tab" data-go="qer" aria-selected="true">QER</button>
+    <button class="tab aria" role="tab" data-go="aria" aria-selected="false">ARIA</button>
+  </div>
+  <span class="hint">Swipe &harr;</span>
+  <div class="links">
+    <a href="qer.html">How QER works</a>
+    <a href="powered-by.html">Powered by ARIA</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="register-vertical.html">Register a Vertical</a>
+  </div>
+</div>
 
+<main class="strip">
+
+<div class="panel" id="qer" role="region" aria-label="QER">
+<img class="brand-watermark" src="/qer-watermark.png" alt="">
+<button class="edge next" data-go="aria" aria-label="Show ARIA">ARIA &rsaquo;</button>
+<div class="panel-scroll">
 <div class="page">
-<nav>
+<nav class="qer-mast">
   <div class="wrap">
-    <div class="brand"><a href="index.html"><img src="/aria-logo-2.png?v=20261127" alt="ARIA EngagEd Ltd"></a></div>
+    <div class="brand"><img src="qer-logo-dark.png" alt="QER - Quantum Exposure Risk" width="137" height="150"></div>
     <ul>
       <li><a href="qer.html">How QER works</a></li>
+      <li><a href="#evidence">Version 4</a></li>
+      <li><a href="#limits">What QER does not claim</a></li>
       <li><a href="#download">White paper</a></li>
-      <li><a href="#aria">ARIA</a></li>
-      <li><a href="powered-by.html">Powered by ARIA</a></li>
-      <li><a href="privacy.html">Privacy</a></li>
-      <li><a href="register-vertical.html">Register a Vertical</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <img class="hero-qer" src="qer-logo-dark.png" alt="QER - Quantum Exposure Risk" width="110" height="120">
     <div class="eyebrow">Pre-pilot &middot; v4 working paper &middot; December 2026</div>
     <h1 class="headline" style="max-width:21ch">Three clocks to Q&#8209;Day. <span class="accent">What would still be exposed if quantum capability arrived?</span></h1>
     <p class="sub">Quantum Exposure Risk (QER) estimates what an organisation would still have exposed if a cryptographically relevant quantum computer arrived. It does this with three clocks: when quantum capability arrives, how far migration to post-quantum cryptography has gone, and how long disclosure of the data would still matter. Its output is RARI, a relative ranking for migration priority. RARI is not a probability, a loss estimate or a premium multiplier.</p>
@@ -257,21 +306,76 @@
   </div>
 </section>
 
-<section id="aria">
-  <div class="wrap">
-    <h2>ARIA</h2>
-    <p class="lead">QER is owned by ARIA EngagEd Ltd but not built on the ARIA substrate. The ARIA content that used to be on this homepage is kept here.</p>
-    <p class="scroll-hint">Scroll sideways &rarr;</p>
-    <div class="aria-scroll" tabindex="0" aria-label="ARIA">
+<footer>
+  <div class="wrap" style="text-align:center;">
+    ARIA EngagEd Ltd &middot; <a href="mailto:daniel.stokes@ariaengaged.co.uk">daniel.stokes@ariaengaged.co.uk</a>
+    <div class="foot-links">
+      <a href="qer.html">QER</a>
+      <a href="powered-by.html">Powered by ARIA</a>
+      <a href="register-vertical.html">Register a vertical</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+</div>
+</div>
+</div>
 
-<article class="aria-slide" id="substrate">
+<div class="panel" id="aria" role="region" aria-label="ARIA">
+<canvas class="signal-canvas" id="signalCanvas"></canvas>
+<img class="brand-watermark" src="/aria-watermark.png" alt="">
+<div class="signal-label">Behavioural signal &middot; illustrative</div>
+<button class="edge prev" data-go="qer" aria-label="Show QER">QER &rsaquo;</button>
+<div class="panel-scroll">
+<div class="page">
+<nav>
+  <div class="wrap">
+    <div class="brand"><img src="/aria-logo-2.png?v=20261127" alt="ARIA"></div>
+    <ul>
+      <li><a href="#substrate">What ARIA is</a></li>
+      <li><a href="#what">What it does</a></li>
+      <li><a href="#proof">Live demo</a></li>
+      <li><a href="#scenarios">How it responds</a></li>
+      <li><a href="powered-by.html">Powered by ARIA</a></li>
+      <li><a href="qer.html">QER</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="register-vertical.html">Register a Vertical</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Pre-customer &middot; Internally tested</div>
+    <h1 class="headline">A tamper-evident audit record for every <span class="accent">governed decision</span></h1>
+    <p class="sub">ARIA is designed to capture compliance-relevant evidence at the point of decision — what happened, when, under which rules, and that nothing was changed afterward — rather than reconstructing it after the fact.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:daniel.stokes@ariaengaged.co.uk">Get in touch</a>
+      <a class="btn btn-ghost" href="#download">QER white paper</a>
+      <a class="btn btn-ghost" href="register-vertical.html">Register a vertical</a>
+      <a class="btn btn-ghost" href="#proof">See the hash demo</a>
+    </div>
+
+    <div class="proof-card" id="proof">
+      <div class="proof-label">Live SHA-256 demonstration</div>
+      <div class="proof-row">
+        <input id="hashInput" type="text" placeholder="Type anything…" value="example governed decision">
+        <button onclick="doHash()">Hash it</button>
+      </div>
+      <div class="hash-out" id="hashOut">— output appears here —</div>
+      <p style="margin-top:10px;font-size:0.82rem;color:var(--ink-dim)">This runs entirely in your browser using the Web Crypto API — nothing is sent anywhere. It illustrates the same one-way, tamper-evident hashing principle ARIA applies to decision records, not ARIA itself.</p>
+    </div>
+  </div>
+</header>
+
+<section id="substrate">
   <div class="wrap">
     <h2>What ARIA is</h2>
     <p style="max-width:70ch;color:var(--ink-dim);font-size:1rem;">ARIA is a deterministic behavioural intelligence substrate — it observes operational and behavioural signals, evaluates them against transparent, versioned rules, and produces a governed decision together with a verifiable record of how that decision was reached. The same inputs always produce the same outputs, and the reasoning behind every decision is inspectable after the fact.</p>
   </div>
-</article>
+</section>
 
-<article class="aria-slide" id="what">
+<section id="what">
   <div class="wrap">
     <h2>What it does</h2>
     <div class="grid3">
@@ -297,24 +401,9 @@
       </div>
     </div>
   </div>
-</article>
+</section>
 
-<article class="aria-slide">
-  <div class="wrap">
-    <h2>Live demo</h2>
-    <div class="proof-card" id="proof">
-      <div class="proof-label">Live SHA-256 demonstration</div>
-      <div class="proof-row">
-        <input id="hashInput" type="text" placeholder="Type anything…" value="example governed decision">
-        <button onclick="doHash()">Hash it</button>
-      </div>
-      <div class="hash-out" id="hashOut">— output appears here —</div>
-      <p style="margin-top:10px;font-size:0.82rem;color:var(--ink-dim)">This runs entirely in your browser using the Web Crypto API — nothing is sent anywhere. It illustrates the same one-way, tamper-evident hashing principle ARIA applies to decision records, not ARIA itself.</p>
-    </div>
-  </div>
-</article>
-
-<article class="aria-slide" id="verticals">
+<section id="verticals">
   <div class="wrap">
     <h2>Domains with shipped taxonomy</h2>
     <p style="max-width:70ch;color:var(--ink-dim);font-size:1rem;">ARIA ships with working signal definitions, regulatory mappings, and escalation tiers for these sectors, tested and wired into production signoff.</p>
@@ -334,9 +423,9 @@
     </div>
     <p class="section-cta">Not your sector? <a href="register-vertical.html">Register your vertical</a> and we'll scope a taxonomy with you. &nbsp;<a href="powered-by.html">Full capability detail →</a></p>
   </div>
-</article>
+</section>
 
-<article class="aria-slide" id="scenarios">
+<section id="scenarios">
   <div class="wrap">
     <h2>How it responds</h2>
 
@@ -348,10 +437,6 @@
     <div class="scenario">
       <h3>A record is altered after the fact</h3>
       <img src="/scenario-tamper-clean.jpg" alt="A governed decision's record is altered after the fact; ARIA compares it against its original fingerprint; the mismatch is surfaced immediately; the alteration is provably detectable." style="width:100%;height:auto;border-radius:10px;display:block;">
-    </div>
-  </div>
-</article>
-
     </div>
   </div>
 </section>
@@ -367,8 +452,11 @@
     </div>
   </div>
 </footer>
-
 </div>
+</div>
+</div>
+
+</main>
 
 <script>
 async function doHash(){
@@ -378,6 +466,203 @@ async function doHash(){
   const hex = Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
   document.getElementById('hashOut').textContent = hex;
 }
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  const canvas = document.getElementById('signalCanvas');
+  if (!canvas || typeof THREE === 'undefined') { if(canvas) canvas.style.display='none'; return; }
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const scene = new THREE.Scene();
+  const box = canvas.parentElement;
+  let W = box.clientWidth, H = box.clientHeight;
+  const camera = new THREE.PerspectiveCamera(42, W/H, 0.1, 100);
+
+  function frameCamera(){
+    W = box.clientWidth; H = box.clientHeight;
+    const aspect = W / H;
+    const footprint = Math.max(SPAN, ROW_DEPTH + 6);
+    const spanScale = footprint / 14;
+    const zoomOut = (aspect < 1 ? (1 / aspect) * 1.15 : 1) * spanScale;
+    camera.position.set(9 * zoomOut, 6.5 * zoomOut, 13 * zoomOut);
+    camera.lookAt(0, 0, 0);
+    camera.aspect = aspect;
+    camera.updateProjectionMatrix();
+    renderer.setSize(W, H);
+  }
+
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  const cTeal = new THREE.Color(0x4a9aa5), cCyan = new THREE.Color(0x71bcc8), cGreen = new THREE.Color(0x67956e);
+  const cNavyGhost = new THREE.Color(0x1b3a3e);
+
+  const ROWS = 9;
+  const COLS = 22;
+  const SPAN = 20;
+  const ROW_DEPTH = 10;
+
+  function vortexPoint(t, rowOffsetZ){
+    const turns = 2.1;
+    const theta = t * turns * Math.PI * 2;
+    const decay = 2.6;
+    const r = 5.2 * Math.exp(-decay * t);
+    return new THREE.Vector3(Math.cos(theta) * r, (t - 0.5) * 1.2, Math.sin(theta) * r * 0.4 + rowOffsetZ);
+  }
+  function wavePoint(t, rowOffsetZ){
+    const x = t * SPAN - SPAN/2;
+    const y = Math.sin(t * Math.PI * 4.2) * 1.7 * (0.35 + 0.65*Math.sin(t*Math.PI));
+    const z = Math.cos(t * Math.PI * 2.4) * 0.6 + rowOffsetZ;
+    return new THREE.Vector3(x, y, z);
+  }
+  function colorFor(t){
+    return t < 0.5 ? cTeal.clone().lerp(cCyan, t/0.5) : cCyan.clone().lerp(cGreen, (t-0.5)/0.5);
+  }
+  function easeInOutCubic(x){ return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2; }
+
+  const geo = new THREE.SphereGeometry(0.11, 10, 10);
+  const primary = [];
+  const vortexPts = [], wavePts = [];
+
+  for (let r = 0; r < ROWS; r++){
+    const rowT = ROWS === 1 ? 0.5 : r / (ROWS - 1);
+    const rowOffsetZ = (rowT - 0.5) * ROW_DEPTH;
+    const rowFade = 0.55 + 0.45 * Math.sin(rowT * Math.PI);
+    for (let c = 0; c < COLS; c++) {
+      const t = c / (COLS - 1);
+      const vp = vortexPoint(t, rowOffsetZ);
+      const wp = wavePoint(t, rowOffsetZ);
+      vortexPts.push(vp);
+      wavePts.push(wp);
+      const mat = new THREE.MeshBasicMaterial({ color: colorFor(t), transparent:true, opacity: 0.30 * rowFade });
+      const sphere = new THREE.Mesh(geo, mat);
+      sphere.position.copy(vp);
+      sphere.scale.setScalar((0.4 + 0.4*Math.sin(t*Math.PI)) * rowFade);
+      scene.add(sphere);
+      primary.push(sphere);
+    }
+  }
+  const TOTAL = primary.length;
+
+  const ghostLayers = [];
+  if (!reduceMotion){
+    [0.16].forEach((lag) => {
+      const meshes = [];
+      for (let i = 0; i < TOTAL; i++){
+        const mat = new THREE.MeshBasicMaterial({ color: cNavyGhost, transparent:true, opacity: 0.05 });
+        const s = new THREE.Mesh(geo, mat);
+        s.position.copy(vortexPts[i]);
+        s.scale.copy(primary[i].scale).multiplyScalar(0.85);
+        scene.add(s);
+        meshes.push(s);
+      }
+      ghostLayers.push({ lag, meshes });
+    });
+  }
+
+  const grid = new THREE.GridHelper(16, 16, 0x4a9aa5, 0x1b3a3e);
+  grid.position.y = -3;
+  grid.material.transparent = true;
+  grid.material.opacity = 0.04;
+  scene.add(grid);
+
+  function axisLine(dir, color){
+    const mat = new THREE.LineBasicMaterial({ color, transparent:true, opacity:0.07 });
+    const points = [dir.clone().multiplyScalar(-8), dir.clone().multiplyScalar(8)];
+    const g = new THREE.BufferGeometry().setFromPoints(points);
+    return new THREE.Line(g, mat);
+  }
+  scene.add(axisLine(new THREE.Vector3(1,0,0), 0x71bcc8));
+  scene.add(axisLine(new THREE.Vector3(0,1,0), 0x67956e));
+  scene.add(axisLine(new THREE.Vector3(0,0,1), 0x4a9aa5));
+
+  frameCamera();
+  window.addEventListener('resize', frameCamera);
+
+  let visible = true;
+  let onScreen = false;
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }, {threshold: 0.05}).observe(box);
+
+  const DURATION = 4200;
+  const start = performance.now();
+  let settledRotation = 0;
+
+  function setLayer(meshes, p){
+    const eased = easeInOutCubic(p);
+    for (let i = 0; i < TOTAL; i++){
+      meshes[i].position.lerpVectors(vortexPts[i], wavePts[i], eased);
+    }
+  }
+
+  function animate(now){
+    requestAnimationFrame(animate);
+    if (!visible || !onScreen) return;
+
+    if (reduceMotion){
+      setLayer(primary, 1);
+      renderer.render(scene, camera);
+      return;
+    }
+
+    const elapsed = now - start;
+    const p = Math.min(1, elapsed / DURATION);
+    setLayer(primary, p);
+    ghostLayers.forEach(({lag, meshes}) => setLayer(meshes, Math.max(0, p - lag)));
+
+    if (p >= 1){
+      settledRotation += 0.0018;
+      scene.rotation.y = settledRotation;
+    }
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(animate);
+})();
+</script>
+
+<script>
+(function(){
+  const strip = document.querySelector('.strip');
+  const panels = Array.from(document.querySelectorAll('.panel'));
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mark(){
+    const i = Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth));
+    tabs.forEach((t, k) => t.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+  }
+  function go(id, instant){
+    const el = id && document.getElementById(id);
+    if (!el) return false;
+    const panel = el.closest('.panel');
+    if (!panel) return false;
+    const behavior = (instant || !smooth) ? 'auto' : 'smooth';
+    strip.scrollTo({left: panel.offsetLeft, behavior});
+    const sc = panel.querySelector('.panel-scroll');
+    const top = el === panel ? 0 : el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 8;
+    sc.scrollTo({top: Math.max(0, top), behavior});
+    return true;
+  }
+  tabs.forEach(t => t.addEventListener('click', () => { go(t.dataset.go); history.replaceState(null, '', '#' + t.dataset.go); }));
+  document.querySelectorAll('[data-go]:not(.tab)').forEach(b => b.addEventListener('click', () => { go(b.dataset.go); history.replaceState(null, '', '#' + b.dataset.go); }));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    if (go(id)) { e.preventDefault(); history.replaceState(null, '', '#' + id); }
+  });
+  strip.addEventListener('scroll', () => requestAnimationFrame(mark), {passive: true});
+  window.addEventListener('resize', () => { const i = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true'); strip.scrollTo({left: panels[Math.max(0, i)].offsetLeft}); });
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea')) return;
+    if (e.key === 'ArrowRight') go('aria'); else if (e.key === 'ArrowLeft') go('qer');
+  });
+  window.addEventListener('hashchange', () => go(location.hash.slice(1)));
+  function start(){ go(location.hash.slice(1), true) || strip.scrollTo({left: 0}); mark(); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
 </script>
 
 </body>
