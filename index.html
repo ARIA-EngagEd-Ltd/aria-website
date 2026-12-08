@@ -213,6 +213,46 @@
     .panel .signal-label{display:none;}
   }
   @media (max-width:480px){.bar .hint{display:none;} .bar{justify-content:space-between;}}
+
+  .qer-mast .wrap{padding-top:16px;}
+  .qer-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;}
+  .hero-qer{display:block;height:150px;width:auto;margin:0 0 22px;filter:drop-shadow(0 0 18px rgba(28,171,169,0.4));}
+  .clock-fig{margin:0;padding:18px 18px 12px;border-radius:16px;border:1px solid rgba(28,171,169,0.25);
+    background:linear-gradient(135deg,rgba(28,171,169,0.10),rgba(20,30,45,0.45) 50%,rgba(11,61,96,0.25));box-shadow:0 0 50px rgba(28,171,169,0.12);}
+  .clock-fig svg{width:100%;height:auto;display:block;}
+  .clock-fig .ax{font-family:'JetBrains Mono',monospace;font-size:17px;fill:#9fb3b5;}
+  .clk-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:0.84rem;color:var(--ink);}
+  .clk-legend span{display:inline-flex;align-items:center;gap:8px;}
+  .clk-legend .k{display:inline-block;width:24px;height:0;border-top:3px solid #5FD3D1;}
+  .clk-legend .k.m{border-top:2.5px dashed #71bcc8;}
+  .clk-legend .k.d{border-top:3px dotted #8fd19e;}
+  .clk-legend .k.e{height:12px;border:none;border-radius:3px;background:linear-gradient(#5FD3D1,rgba(28,171,169,0.3));}
+  .clock-fig .exl{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;fill:#03151a;}
+  figure figcaption{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--ink-dim);margin-top:8px;letter-spacing:0.02em;}
+  .chain-fig{margin:6px 0 30px;padding:22px;border-radius:16px;border:1px solid rgba(28,171,169,0.22);background:rgba(20,30,45,0.42);box-shadow:0 0 40px rgba(28,171,169,0.08);}
+  .chain-head{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#5FD3D1;margin-bottom:16px;}
+  .chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;counter-reset:s;}
+  .chain .step{position:relative;padding:14px 14px 16px;border-radius:12px;background:rgba(5,8,26,0.55);border:1px solid rgba(28,171,169,0.45);box-shadow:0 0 22px rgba(28,171,169,0.12);}
+  .chain .step:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:18px;height:2px;background:linear-gradient(90deg,#1CABA9,#5FD3D1);}
+  .chain .step:not(:last-child)::before{content:"";position:absolute;right:-24px;top:calc(50% - 4px);border:5px solid transparent;border-left-color:#5FD3D1;}
+  .chain .step.last{border-style:dashed;border-color:rgba(159,179,181,0.45);box-shadow:none;}
+  .chain .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1CABA9;color:#03151a;font-weight:700;font-size:0.78rem;margin-bottom:8px;}
+  .chain .last .n{background:rgba(159,179,181,0.5);}
+  .chain b{display:block;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:0.98rem;line-height:1.25;margin-bottom:6px;}
+  .chain small{display:block;color:var(--ink-dim);font-size:0.8rem;line-height:1.4;}
+  .outcomes{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+  .outcomes .o{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.05em;padding:5px 12px;border-radius:100px;border:1px solid;}
+  .o.est{color:#5FD3D1;border-color:rgba(95,211,209,0.5);background:rgba(28,171,169,0.10);}
+  .o.con{color:#e0a838;border-color:rgba(224,168,56,0.5);background:rgba(224,168,56,0.08);}
+  .o.und{color:var(--ink-dim);border-color:rgba(159,179,181,0.45);border-style:dashed;}
+  #limits .card .icon{height:36px;}
+  @media (max-width:900px){
+    .qer-hero{grid-template-columns:1fr;gap:28px;}
+    .chain{grid-template-columns:1fr;gap:22px;}
+    .chain .step:not(:last-child)::after{right:auto;left:26px;top:auto;bottom:-20px;width:2px;height:16px;background:linear-gradient(#1CABA9,#5FD3D1);}
+    .chain .step:not(:last-child)::before{right:auto;left:22px;top:auto;bottom:-24px;border-left-color:transparent;border-top-color:#5FD3D1;}
+  }
+  @media (max-width:768px){.hero-qer{height:110px;}}
   @media (prefers-reduced-motion: reduce){.strip{scroll-behavior:auto;}}
 </style>
 </head>
@@ -242,7 +282,6 @@
 <div class="page">
 <nav class="qer-mast">
   <div class="wrap">
-    <div class="brand"><img src="qer-logo-dark.png" alt="QER - Quantum Exposure Risk" width="137" height="150"></div>
     <ul>
       <li><a href="qer.html">How QER works</a></li>
       <li><a href="#evidence">Version 4</a></li>
@@ -253,7 +292,9 @@
 </nav>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap qer-hero">
+    <div class="qer-hero-text">
+    <img class="hero-qer" src="qer-logo-dark.png" alt="QER - Quantum Exposure Risk" width="137" height="150">
     <div class="eyebrow">Pre-pilot &middot; v4 working paper &middot; December 2026</div>
     <h1 class="headline" style="max-width:21ch">Three clocks to Q&#8209;Day. <span class="accent">What would still be exposed if quantum capability arrived?</span></h1>
     <p class="sub">Quantum Exposure Risk (QER) estimates what an organisation would still have exposed if a cryptographically relevant quantum computer arrived. It does this with three clocks: when quantum capability arrives, how far migration to post-quantum cryptography has gone, and how long disclosure of the data would still matter. Its output is RARI, a relative ranking for migration priority. RARI is not a probability, a loss estimate or a premium multiplier.</p>
@@ -262,6 +303,26 @@
       <a class="btn btn-ghost" href="qer.html">How QER works</a>
       <a class="btn btn-ghost" href="mailto:daniel.stokes@ariaengaged.co.uk?subject=QER%20pilot">Propose a pilot</a>
     </div>
+    </div>
+    <figure class="clock-fig" aria-label="Illustration: exposure is where the three clocks overlap">
+  <svg viewBox="0 0 520 290" role="img" aria-labelledby="clk-t">
+    <title id="clk-t">Exposure is the overlap of three clocks: quantum arrival, migration and how long the data matters</title>
+    <defs>
+      <linearGradient id="exg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FD3D1" stop-opacity="0.85"/><stop offset="1" stop-color="#1CABA9" stop-opacity="0.15"/></linearGradient>
+      <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <line x1="30" y1="250" x2="500" y2="250" stroke="rgba(233,242,242,0.25)"/>
+    <text x="30" y="272" class="ax">now</text>
+    <text x="500" y="272" class="ax" text-anchor="end">time &rarr;</text>
+    <path d="M30.0,250.0 L33.9,250.0 L37.9,250.0 L41.8,250.0 L45.8,250.0 L49.7,249.9 L53.7,249.9 L57.6,249.9 L61.6,249.9 L65.5,249.8 L69.5,249.8 L73.4,249.7 L77.4,249.6 L81.3,249.5 L85.3,249.4 L89.2,249.3 L93.2,249.1 L97.1,248.9 L101.1,248.6 L105.0,248.3 L109.0,247.9 L112.9,247.4 L116.9,246.8 L120.8,246.2 L124.8,245.4 L128.7,244.4 L132.7,243.4 L136.6,242.1 L140.6,240.6 L144.5,238.9 L148.5,237.0 L152.4,234.7 L156.4,232.2 L160.3,229.4 L164.3,226.2 L168.2,222.7 L172.2,218.8 L176.1,214.5 L180.1,209.8 L184.0,204.8 L188.0,199.4 L191.9,193.6 L195.9,187.6 L199.8,181.2 L203.8,174.7 L207.7,168.0 L211.7,161.3 L215.6,154.5 L219.6,148.0 L223.5,141.6 L227.5,135.7 L231.4,130.2 L235.4,125.3 L239.3,121.2 L243.3,117.9 L247.2,115.4 L251.2,114.0 L255.1,113.6 L259.1,114.2 L263.0,115.9 L267.0,118.6 L270.9,122.2 L274.9,126.7 L278.8,131.9 L282.8,137.8 L286.7,144.2 L290.7,151.0 L294.6,158.1 L298.6,165.3 L302.5,172.5 L306.5,179.6 L310.4,186.5 L314.4,193.1 L318.3,199.4 L322.3,205.3 L326.2,210.8 L330.2,215.9 L334.1,220.5 L338.1,224.6 L342.0,228.4 L346.0,231.7 L349.9,234.6 L353.9,237.1 L357.8,239.3 L361.8,241.2 L365.7,242.8 L369.7,244.2 L373.6,245.3 L377.6,246.3 L381.5,247.0 L385.5,247.7 L389.4,248.2 L393.4,248.6 L397.3,248.9 L401.3,249.2 L405.2,249.4 L409.2,249.5 L413.1,249.7 L417.1,249.8 L421.0,249.8 L425.0,249.9 L428.9,249.9 L432.9,249.9 L436.8,250.0 L440.8,250.0 L444.7,250.0 L448.7,250.0 L452.6,250.0 L456.6,250.0 L460.5,250.0 L464.5,250.0 L468.4,250.0 L472.4,250.0 L476.3,250.0 L480.3,250.0 L484.2,250.0 L488.2,250.0 L492.1,250.0 L496.1,250.0 L500.0,250.0 L500,250 L30,250 Z" fill="url(#exg)" filter="url(#glow)"/>
+    <path d="M30.0,30.2 L33.9,30.2 L37.9,30.3 L41.8,30.3 L45.8,30.3 L49.7,30.4 L53.7,30.4 L57.6,30.5 L61.6,30.5 L65.5,30.6 L69.5,30.6 L73.4,30.7 L77.4,30.8 L81.3,30.9 L85.3,31.0 L89.2,31.2 L93.2,31.3 L97.1,31.5 L101.1,31.7 L105.0,31.9 L109.0,32.1 L112.9,32.3 L116.9,32.6 L120.8,33.0 L124.8,33.3 L128.7,33.7 L132.7,34.2 L136.6,34.7 L140.6,35.3 L144.5,35.9 L148.5,36.6 L152.4,37.4 L156.4,38.3 L160.3,39.3 L164.3,40.4 L168.2,41.7 L172.2,43.0 L176.1,44.6 L180.1,46.2 L184.0,48.1 L188.0,50.2 L191.9,52.4 L195.9,54.9 L199.8,57.6 L203.8,60.6 L207.7,63.8 L211.7,67.3 L215.6,71.1 L219.6,75.2 L223.5,79.6 L227.5,84.2 L231.4,89.2 L235.4,94.4 L239.3,99.9 L243.3,105.6 L247.2,111.5 L251.2,117.7 L255.1,123.9 L259.1,130.3 L263.0,136.8 L267.0,143.2 L270.9,149.7 L274.9,156.1 L278.8,162.3 L282.8,168.5 L286.7,174.4 L290.7,180.1 L294.6,185.6 L298.6,190.8 L302.5,195.8 L306.5,200.4 L310.4,204.8 L314.4,208.9 L318.3,212.7 L322.3,216.2 L326.2,219.4 L330.2,222.4 L334.1,225.1 L338.1,227.6 L342.0,229.8 L346.0,231.9 L349.9,233.8 L353.9,235.4 L357.8,237.0 L361.8,238.3 L365.7,239.6 L369.7,240.7 L373.6,241.7 L377.6,242.6 L381.5,243.4 L385.5,244.1 L389.4,244.7 L393.4,245.3 L397.3,245.8 L401.3,246.3 L405.2,246.7 L409.2,247.0 L413.1,247.4 L417.1,247.7 L421.0,247.9 L425.0,248.1 L428.9,248.3 L432.9,248.5 L436.8,248.7 L440.8,248.8 L444.7,249.0 L448.7,249.1 L452.6,249.2 L456.6,249.3 L460.5,249.4 L464.5,249.4 L468.4,249.5 L472.4,249.5 L476.3,249.6 L480.3,249.6 L484.2,249.7 L488.2,249.7 L492.1,249.7 L496.1,249.8 L500.0,249.8" fill="none" stroke="#71bcc8" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <path d="M30.0,30.0 L33.9,30.0 L37.9,30.0 L41.8,30.0 L45.8,30.0 L49.7,30.0 L53.7,30.0 L57.6,30.0 L61.6,30.0 L65.5,30.0 L69.5,30.0 L73.4,30.0 L77.4,30.0 L81.3,30.0 L85.3,30.0 L89.2,30.0 L93.2,30.0 L97.1,30.0 L101.1,30.0 L105.0,30.0 L109.0,30.0 L112.9,30.0 L116.9,30.0 L120.8,30.0 L124.8,30.0 L128.7,30.0 L132.7,30.0 L136.6,30.0 L140.6,30.0 L144.5,30.0 L148.5,30.0 L152.4,30.0 L156.4,30.0 L160.3,30.1 L164.3,30.1 L168.2,30.1 L172.2,30.1 L176.1,30.1 L180.1,30.1 L184.0,30.1 L188.0,30.1 L191.9,30.2 L195.9,30.2 L199.8,30.2 L203.8,30.2 L207.7,30.3 L211.7,30.3 L215.6,30.3 L219.6,30.4 L223.5,30.4 L227.5,30.5 L231.4,30.6 L235.4,30.7 L239.3,30.8 L243.3,30.9 L247.2,31.0 L251.2,31.1 L255.1,31.3 L259.1,31.5 L263.0,31.7 L267.0,31.9 L270.9,32.2 L274.9,32.5 L278.8,32.9 L282.8,33.3 L286.7,33.7 L290.7,34.3 L294.6,34.9 L298.6,35.5 L302.5,36.3 L306.5,37.2 L310.4,38.2 L314.4,39.3 L318.3,40.6 L322.3,42.0 L326.2,43.6 L330.2,45.5 L334.1,47.5 L338.1,49.8 L342.0,52.4 L346.0,55.2 L349.9,58.4 L353.9,61.9 L357.8,65.7 L361.8,69.9 L365.7,74.5 L369.7,79.5 L373.6,84.8 L377.6,90.6 L381.5,96.6 L385.5,103.0 L389.4,109.7 L393.4,116.7 L397.3,123.8 L401.3,131.1 L405.2,138.5 L409.2,145.9 L413.1,153.2 L417.1,160.5 L421.0,167.5 L425.0,174.3 L428.9,180.8 L432.9,187.1 L436.8,192.9 L440.8,198.4 L444.7,203.5 L448.7,208.3 L452.6,212.6 L456.6,216.6 L460.5,220.2 L464.5,223.5 L468.4,226.5 L472.4,229.2 L476.3,231.6 L480.3,233.7 L484.2,235.6 L488.2,237.3 L492.1,238.9 L496.1,240.2 L500.0,241.4" fill="none" stroke="#8fd19e" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <path d="M30.0,250.0 L33.9,250.0 L37.9,250.0 L41.8,250.0 L45.8,250.0 L49.7,250.0 L53.7,249.9 L57.6,249.9 L61.6,249.9 L65.5,249.9 L69.5,249.8 L73.4,249.8 L77.4,249.8 L81.3,249.7 L85.3,249.6 L89.2,249.5 L93.2,249.4 L97.1,249.2 L101.1,249.0 L105.0,248.8 L109.0,248.5 L112.9,248.2 L116.9,247.8 L120.8,247.4 L124.8,246.8 L128.7,246.2 L132.7,245.4 L136.6,244.5 L140.6,243.5 L144.5,242.3 L148.5,240.9 L152.4,239.3 L156.4,237.4 L160.3,235.4 L164.3,233.0 L168.2,230.4 L172.2,227.5 L176.1,224.2 L180.1,220.5 L184.0,216.5 L188.0,212.1 L191.9,207.3 L195.9,202.1 L199.8,196.5 L203.8,190.5 L207.7,184.1 L211.7,177.3 L215.6,170.1 L219.6,162.6 L223.5,154.8 L227.5,146.7 L231.4,138.4 L235.4,129.9 L239.3,121.3 L243.3,112.7 L247.2,104.1 L251.2,95.6 L255.1,87.3 L259.1,79.3 L263.0,71.6 L267.0,64.4 L270.9,57.7 L274.9,51.5 L278.8,46.0 L282.8,41.3 L286.7,37.3 L290.7,34.2 L294.6,31.9 L298.6,30.5 L302.5,30.0 L306.5,30.4 L310.4,31.8 L314.4,34.0 L318.3,37.2 L322.3,41.1 L326.2,45.8 L330.2,51.3 L334.1,57.4 L338.1,64.1 L342.0,71.3 L346.0,79.0 L349.9,87.0 L353.9,95.3 L357.8,103.8 L361.8,112.3 L365.7,121.0 L369.7,129.5 L373.6,138.0 L377.6,146.4 L381.5,154.5 L385.5,162.3 L389.4,169.8 L393.4,177.0 L397.3,183.8 L401.3,190.3 L405.2,196.3 L409.2,201.9 L413.1,207.1 L417.1,211.9 L421.0,216.4 L425.0,220.4 L428.9,224.0 L432.9,227.3 L436.8,230.3 L440.8,232.9 L444.7,235.3 L448.7,237.4 L452.6,239.2 L456.6,240.8 L460.5,242.2 L464.5,243.4 L468.4,244.5 L472.4,245.4 L476.3,246.1 L480.3,246.8 L484.2,247.3 L488.2,247.8 L492.1,248.2 L496.1,248.5 L500.0,248.8" fill="none" stroke="#5FD3D1" stroke-width="3"/>
+    <text x="251" y="189" class="exl" text-anchor="middle">exposure</text>
+  </svg>
+  <div class="clk-legend"><span><i class="k q"></i>Quantum arrives</span><span><i class="k m"></i>Not yet migrated</span><span><i class="k d"></i>Data still matters</span><span><i class="k e"></i>Exposure</span></div>
+  <figcaption>Illustrative shape only, no values. Exposure is where all three overlap.</figcaption>
+</figure>
   </div>
 </header>
 
@@ -269,6 +330,18 @@
   <div class="wrap">
     <h2>Version 4 is about evidence</h2>
     <p class="lead">Version 3 set out the measure. Version 4 is about evidence: what must be shown before a claim about migration is accepted, how far each claim is supported, and what is reported when support is missing. In this version the evidence rules report standing, holds and ranges beside the figure. In the candidate build they do not change the figure.</p>
+    <figure class="chain-fig" aria-label="The transition chain">
+    <div class="chain-head">The transition chain &middot; who can establish each step</div>
+    <ol class="chain">
+      <li class="step"><span class="n">1</span><b>Present in code</b><small>A static scan of the source</small></li>
+      <li class="step"><span class="n">2</span><b>Available</b><small>Observation of the running service</small></li>
+      <li class="step"><span class="n">3</span><b>Negotiated by default</b><small>A handshake seen from a named probe client</small></li>
+      <li class="step"><span class="n">4</span><b>Classical fallback closed</b><small>A probe with a classical-only client</small></li>
+      <li class="step last"><span class="n">5</span><b>Observed in traffic</b><small>Traffic evidence from the operator. None is collected yet, so this step is always not determined</small></li>
+    </ol>
+    <div class="outcomes"><span class="o est">Established</span><span class="o con">Contradicted</span><span class="o und">Not determined</span></div>
+    <figcaption>A code scan can establish the first step and nothing after it.</figcaption>
+  </figure>
     <ul class="points">
         <li><b>A chain of transitions, each with one source that can establish it.</b> Post-quantum cryptography being present in code, being available on a running service, being negotiated by a client, refusing a client that offers only classical key establishment, and being used in real traffic are five different facts; with the comparison between two scans, the chain has six transitions. A code scan can establish the first and nothing after it.</li>
         <li><b>Three outcomes for every transition.</b> Established, contradicted or not determined. No evidence that something holds is never read as evidence that it does not, and nothing is inferred beyond the first step that is not established.</li>
@@ -284,10 +357,10 @@
   <div class="wrap">
     <h2>What QER does not claim</h2>
     <div class="grid3">
-      <div class="card"><h3>Working paper</h3><p>This is a working paper. It is not a release specification.</p></div>
-      <div class="card"><h3>Pre-pilot and uncalibrated</h3><p>The parameters of the three clocks are not fitted to observed outcomes. Any values shown are illustrative.</p></div>
-      <div class="card"><h3>No real data</h3><p>No real organisation&rsquo;s data has been through it.</p></div>
-      <div class="card"><h3>Structural testing is not validation</h3><p>Structural testing shows the model behaves as specified; it does not show the model is right about the world.</p></div>
+      <div class="card"><div class="icon" style="color:#5FD3D1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v3h3"/><path d="M8 11h8M8 15h8M8 19h5"/></svg></div><h3>Working paper</h3><p>This is a working paper. It is not a release specification.</p></div>
+      <div class="card"><div class="icon" style="color:#5FD3D1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><h3>Pre-pilot and uncalibrated</h3><p>The parameters of the three clocks are not fitted to observed outcomes. Any values shown are illustrative.</p></div>
+      <div class="card"><div class="icon" style="color:#5FD3D1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/><path d="M3 21L21 3"/></svg></div><h3>No real data</h3><p>No real organisation&rsquo;s data has been through it.</p></div>
+      <div class="card"><div class="icon" style="color:#5FD3D1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></div><h3>Structural testing is not validation</h3><p>Structural testing shows the model behaves as specified; it does not show the model is right about the world.</p></div>
     </div>
     <p class="note">RARI is a ranking, not a price. It is not a probability of loss, a premium or a capital figure, and must not be used as one.</p>
   </div>
